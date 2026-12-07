@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.7.0">
 <title data-rh="true">Process description | GridCapa</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://gridcapa.github.io/img/logo.svg"><meta data-rh="true" name="twitter:image" content="https://gridcapa.github.io/img/logo.svg"><meta data-rh="true" property="og:url" content="https://gridcapa.github.io/docs/process-documentation/swe-cc/process-documentation"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Process description | GridCapa"><meta data-rh="true" name="description" content="Input data preprocessing"><meta data-rh="true" property="og:description" content="Input data preprocessing"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://gridcapa.github.io/docs/process-documentation/swe-cc/process-documentation"><link data-rh="true" rel="alternate" href="https://gridcapa.github.io/docs/process-documentation/swe-cc/process-documentation" hreflang="en"><link data-rh="true" rel="alternate" href="https://gridcapa.github.io/docs/process-documentation/swe-cc/process-documentation" hreflang="x-default"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css" integrity="sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM" crossorigin="anonymous"><link rel="stylesheet" href="/assets/css/styles.3b5f9f7a.css">
-<script src="/assets/js/runtime~main.972f9a30.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.de01edbf.js" defer="defer"></script>
 <script src="/assets/js/main.a56df0b9.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -13,9 +13,13 @@
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="crac-pre-processing">CRAC pre-processing<a href="#crac-pre-processing" class="hash-link" aria-label="Direct link to CRAC pre-processing" title="Direct link to CRAC pre-processing">​</a></h3>
 <h4 class="anchor anchorWithStickyNavbar_LWe7" id="extra-crac-creation-parameters">Extra CRAC creation parameters<a href="#extra-crac-creation-parameters" class="hash-link" aria-label="Direct link to Extra CRAC creation parameters" title="Direct link to Extra CRAC creation parameters">​</a></h4>
 <p>Some business rules for remedial actions optimization are considered by PowSyBl Open RAO framework as part of CRAC definitions. These rules that are not contained in CIM CRAC file itself are added during the conversion from native CIM CRAC format to internal CRAC object actually used for remedial actions optimization.</p>
-<blockquote>
-<p><strong>?</strong> Open question: give an example?</p>
-</blockquote>
+<p>Examples of rules configured through these parameters include:</p>
+<ul>
+<li>Range action groups (e.g. coupling the two HVDC links <code>1_HVDC_FRES</code> and <code>2_HVDC_FRES</code>),</li>
+<li>Range action speeds to simulate automaton priorities,</li>
+<li>Remedial action usage limits per instant and per TSO (e.g. maximum number of curative remedial actions allowed overall and per TSO),</li>
+<li>Definition of voltage CNECs.</li>
+</ul>
 <p>Voltage CNEC are not explicitely defined in input CRAC, and are added by configuration of the process through the CRAC creation parameters.</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="baixas-santa-llogaia-hvdc-line-pre-processing">Baixas-Santa Llogaia HVDC line pre-processing<a href="#baixas-santa-llogaia-hvdc-line-pre-processing" class="hash-link" aria-label="Direct link to Baixas-Santa Llogaia HVDC line pre-processing" title="Direct link to Baixas-Santa Llogaia HVDC line pre-processing">​</a></h3>
 <p>The Baixas-Santa Llogaia HVDC line is represented by an equivalent model, that is replaced by an HVDC object during the pre-processing phase in GridCapa.</p>
@@ -25,9 +29,7 @@
 The equivalent generators, loads and AC lines are disconnected from the network.</p>
 <p>If the equivalent AC line was disconnected on one side in the initial network, the HVDC line is not connected on that side when created.</p>
 <p>The HVDC line is set to AC mode during the preprocessing.</p>
-<blockquote>
-<p><strong>?</strong> Open question: check CreationParameters and check what happens in GridCapa when an element is missing</p>
-</blockquote>
+<p>If an expected equivalent element is missing from the imported network model, a warning is logged and the process continues if possible or raises an invalid data notification.</p>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="dichotomy">Dichotomy<a href="#dichotomy" class="hash-link" aria-label="Direct link to Dichotomy" title="Direct link to Dichotomy">​</a></h2>
 <p>In the SWE processes, four computations are run in parallel for a single timestamp: one computation is run for each border and each direction (France to Spain, Spain to France, Portugal to Spain, Spain to Portugal).</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="initial-exchange-value">Initial exchange value<a href="#initial-exchange-value" class="hash-link" aria-label="Direct link to Initial exchange value" title="Direct link to Initial exchange value">​</a></h3>
@@ -110,7 +112,7 @@ The CNECs are defined in the CRAC creation parameters, during the pre-processing
 <p>Angle monitoring is the process to check if angle constraints (i.e. limitation of the difference of voltage angle between two nodes) is respected.</p>
 <p>The angle constraint represents the physical limit that would make it possible to correctly close back a line after a trip occured.
 If the voltage angle difference is too high, an automaton would disconnect the line automatically.</p>
-<p>This process is run after RAO validation, only on PT-&gt;ES and ES-&gt;PT directions, and if RAO is secure.</p>
+<p>During the dichotomy, this process is run at each step on PT-&gt;ES and ES-&gt;PT directions when the RAO flow is secure.</p>
 <p>Angle constraints are defined as <em>AdditionalConstraints_Series</em> in CIM CRAC.</p>
 <p>Angle monitoring algorithm is detailed in <a href="https://powsybl.readthedocs.io/projects/openrao/en/v6.0.0/castor/monitoring/angle-monitoring.html" target="_blank" rel="noopener noreferrer">PowSyBl OpenRAO documentation</a>.</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="baixas-santa-llogaia-hvdc-line-post-processing">Baixas-Santa Llogaia HVDC line post-processing<a href="#baixas-santa-llogaia-hvdc-line-post-processing" class="hash-link" aria-label="Direct link to Baixas-Santa Llogaia HVDC line post-processing" title="Direct link to Baixas-Santa Llogaia HVDC line post-processing">​</a></h3>
