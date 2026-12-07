@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.7.0">
 <title data-rh="true">Process data | GridCapa</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://gridcapa.github.io/img/logo.svg"><meta data-rh="true" name="twitter:image" content="https://gridcapa.github.io/img/logo.svg"><meta data-rh="true" property="og:url" content="https://gridcapa.github.io/docs/process-documentation/core-cc/data"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Process data | GridCapa"><meta data-rh="true" name="description" content="Inputs"><meta data-rh="true" property="og:description" content="Inputs"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://gridcapa.github.io/docs/process-documentation/core-cc/data"><link data-rh="true" rel="alternate" href="https://gridcapa.github.io/docs/process-documentation/core-cc/data" hreflang="en"><link data-rh="true" rel="alternate" href="https://gridcapa.github.io/docs/process-documentation/core-cc/data" hreflang="x-default"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css" integrity="sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM" crossorigin="anonymous"><link rel="stylesheet" href="/assets/css/styles.3b5f9f7a.css">
-<script src="/assets/js/runtime~main.9d1b5536.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.2a685c52.js" defer="defer"></script>
 <script src="/assets/js/main.bff539e3.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -43,7 +43,7 @@ the different market areas. In OpenRAO, this is used to compute loop-flows.</p>
 <p>For a detailed description of the F120 file, you can refer to the documentation:
 <a href="https://powsybl.readthedocs.io/projects/openrao/en/latest/input-data/specific-input-data/reference-program.html#reference-program" target="_blank" rel="noopener noreferrer">OpenRAO documentation</a>.</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="dc-cgm-f139">DC CGM (F139)<a href="#dc-cgm-f139" class="hash-link" aria-label="Direct link to DC CGM (F139)" title="Direct link to DC CGM (F139)">​</a></h3>
-<p>The F119 document is a zip containing the 24 networks in UCTE format and an xml header linking the networks to timestamps.</p>
+<p>The F139 document is a zip containing the 24 networks in UCTE format and an xml header linking the networks to timestamps.</p>
 <p>This alternative CGM is used to perform the actual NRAO computation, but the chosen remedial actions will be applied on the AC network (F119).</p>
 <p>In the naming, the string &quot;FEXPORTGRIDMODEL_CGM&quot; is replaced by &quot;FINIT_EXPORTGRIDMODEL_DC_CGM&quot;.</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="cbcora-f301">CBCORA (F301)<a href="#cbcora-f301" class="hash-link" aria-label="Direct link to CBCORA (F301)" title="Direct link to CBCORA (F301)">​</a></h3>
@@ -77,11 +77,11 @@ Others, if not defined, are set to the default values listed in the documentatio
 <li><strong>uuu</strong> is the file extension.</li>
 </ul>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="core-cne-f299">Core CNE (F299)<a href="#core-cne-f299" class="hash-link" aria-label="Direct link to Core CNE (F299)" title="Direct link to Core CNE (F299)">​</a></h3>
-<p>The F299 file is a zip file containing the Core CNE file per timestamp. it contains among other the flows, thresholds, PTDFs and loop-flow values.
+<p>The F299 file is a zip file containing the Core CNE file per timestamp. It contains among other the flows, thresholds, PTDFs and loop-flow values.
 The description of the format is available in the <a href="https://powsybl.readthedocs.io/projects/openrao/en/latest/output-data/core-cne.html" target="_blank" rel="noopener noreferrer">OpenRAO documentation</a>.</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="ack-file-f302">ACK file (F302)<a href="#ack-file-f302" class="hash-link" aria-label="Direct link to ACK file (F302)" title="Direct link to ACK file (F302)">​</a></h3>
-<p>The F302 file is an xml file containing the reply of GridCapa on whether the computation succeefded or not.</p>
-<p>It follows the naming convention: 22XCORESO------S_10V1001C--00236Y_CORE-FB-F302-ACK_<strong>YYYYMMDD</strong>-F302-<strong>VV</strong>.xml.</p>
+<p>The F302 file is an xml file containing the reply of GridCapa on whether the computation succeeded or not.</p>
+<p>It follows the naming convention: 22XCORESO------S_10V1001C--00236Y_CORE-FB-302-ACK_<strong>YYYYMMDD</strong>-F302-<strong>VV</strong>.xml.</p>
 <p>Where:</p>
 <ul>
 <li><strong>YYYY</strong> is the year of the timestamp</li>
@@ -91,6 +91,14 @@ The description of the format is available in the <a href="https://powsybl.readt
 </ul>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="flowbasedconstraintdocument-f303">FlowBasedConstraintDocument (F303)<a href="#flowbasedconstraintdocument-f303" class="hash-link" aria-label="Direct link to FlowBasedConstraintDocument (F303)" title="Direct link to FlowBasedConstraintDocument (F303)">​</a></h3>
 <p>The F303 (FlowBasedConstraintDocument) file is an xml file containing the list of selected remedial actions and CNECs corresponding to curative states.</p>
+<p>It follows the naming convention: 22XCORESO------S_10V1001C--00236Y_CORE-FB-B06A01-303_<strong>YYYYMMDD</strong>-F303-<strong>VV</strong>.xml.</p>
+<p>Where:</p>
+<ul>
+<li><strong>YYYY</strong> is the year of the timestamp</li>
+<li><strong>MM</strong> is the month of the timestamp</li>
+<li><strong>DD</strong> is the day of the timestamp in the month</li>
+<li><strong>VV</strong> is the file version.</li>
+</ul>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="networks-with-pras-f304">Networks with PRAs (F304)<a href="#networks-with-pras-f304" class="hash-link" aria-label="Direct link to Networks with PRAs (F304)" title="Direct link to Networks with PRAs (F304)">​</a></h3>
 <p>The F304 file is a zip file containing all post-RAO networks corresponding to the initial network with applied PRAs and a CGM header.</p>
 <p>Each network follows the naming convention: <strong>YYYYMMDD_hhmm</strong>_2D<strong>a</strong>_UX<strong>V</strong>.uct.</p>
@@ -105,20 +113,12 @@ The description of the format is available in the <a href="https://powsybl.readt
 <li><strong>V</strong> is the file version.</li>
 </ul>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="raoresponse-file-f305">RaoResponse file (F305)<a href="#raoresponse-file-f305" class="hash-link" aria-label="Direct link to RaoResponse file (F305)" title="Direct link to RaoResponse file (F305)">​</a></h3>
-<p>The F305 file is an xml file containing the URL of the F299, F303 and F304 files for each timestamp.</p>
+<p>The F305 file is an xml file containing the URL of the F299, F303 and F304 files for each timestamp.
+It follows the generic output file naming convention described above.</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="metadata-f341">Metadata (F341)<a href="#metadata-f341" class="hash-link" aria-label="Direct link to Metadata (F341)" title="Direct link to Metadata (F341)">​</a></h3>
 <p>The F341 file is a csv file containing the list of computation durations and hourly computation status.
 These individual metadata files are used to perform sanity checks and to gather general metadata information: end-to-end computation durations, overall status.</p>
-<p>It follows the naming convention: <strong>YYYYMMDD_hhmm</strong>_METADATA-<strong>VV</strong>.json.</p>
-<p>Where:</p>
-<ul>
-<li><strong>YYYY</strong> is the year of the timestamp</li>
-<li><strong>MM</strong> is the month of the timestamp</li>
-<li><strong>DD</strong> is the day of the timestamp in the month</li>
-<li><strong>hh</strong> is the hour of the timestamp</li>
-<li><strong>mm</strong> is the minute the timestamp (usually 30)</li>
-<li><strong>VV</strong> is the file version.</li>
-</ul>
+<p>It follows the generic output file naming convention described above.</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="logs-f342">Logs (F342)<a href="#logs-f342" class="hash-link" aria-label="Direct link to Logs (F342)" title="Direct link to Logs (F342)">​</a></h3>
 <p>The F342 file is a zip file containing the logs for each computation.</p></div></article><nav class="pagination-nav docusaurus-mt-lg" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/process-documentation/core-cc/overview"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Overview</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/process-documentation/core-cc/process-description"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Process description</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#inputs" class="table-of-contents__link toc-highlight">Inputs</a><ul><li><a href="#input-file-naming-convention" class="table-of-contents__link toc-highlight">input file naming convention</a></li><li><a href="#cgm-f119" class="table-of-contents__link toc-highlight">CGM (F119)</a></li><li><a href="#reference-program-f120" class="table-of-contents__link toc-highlight">Reference program (F120)</a></li><li><a href="#dc-cgm-f139" class="table-of-contents__link toc-highlight">DC CGM (F139)</a></li><li><a href="#cbcora-f301" class="table-of-contents__link toc-highlight">CBCORA (F301)</a></li><li><a href="#rao-request-f302" class="table-of-contents__link toc-highlight">RAO request (F302)</a></li><li><a href="#glsk-f319" class="table-of-contents__link toc-highlight">GLSK (F319)</a></li><li><a href="#virtual-hubs-f327" class="table-of-contents__link toc-highlight">Virtual hubs (F327)</a></li></ul></li><li><a href="#hardcoded-data" class="table-of-contents__link toc-highlight">Hardcoded data</a><ul><li><a href="#raoparameters" class="table-of-contents__link toc-highlight">RaoParameters</a></li></ul></li><li><a href="#outputs" class="table-of-contents__link toc-highlight">Outputs</a><ul><li><a href="#output-file-naming-convention" class="table-of-contents__link toc-highlight">Output file naming convention</a></li><li><a href="#core-cne-f299" class="table-of-contents__link toc-highlight">Core CNE (F299)</a></li><li><a href="#ack-file-f302" class="table-of-contents__link toc-highlight">ACK file (F302)</a></li><li><a href="#flowbasedconstraintdocument-f303" class="table-of-contents__link toc-highlight">FlowBasedConstraintDocument (F303)</a></li><li><a href="#networks-with-pras-f304" class="table-of-contents__link toc-highlight">Networks with PRAs (F304)</a></li><li><a href="#raoresponse-file-f305" class="table-of-contents__link toc-highlight">RaoResponse file (F305)</a></li><li><a href="#metadata-f341" class="table-of-contents__link toc-highlight">Metadata (F341)</a></li><li><a href="#logs-f342" class="table-of-contents__link toc-highlight">Logs (F342)</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="col footer__col"><div class="footer__title">Docs</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/docs/about">About GridCapa</a></li><li class="footer__item"><a class="footer__link-item" href="/docs/user-guide">User guide</a></li><li class="footer__item"><a class="footer__link-item" href="/docs/category/process-documentation">Process documentation</a></li><li class="footer__item"><a class="footer__link-item" href="/docs/technical-architecture">Technical architecture</a></li><li class="footer__item"><a class="footer__link-item" href="/docs/glossary">Glossary</a></li></ul></div><div class="col footer__col"><div class="footer__title">GridCapa process</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/docs/process-documentation/core-cc/overview">Core Capacity Calculation</a></li><li class="footer__item"><a class="footer__link-item" href="/docs/process-documentation/in-cc/overview">IN Capacity Calculation</a></li><li class="footer__item"><a class="footer__link-item" href="/docs/process-documentation/swe-cc/overview">SWE Capacity Calculation</a></li></ul></div><div class="col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/gridcapa/gridcapa-doc" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-hidden="true" viewBox="0 0 24 24" class="iconExternalLink_nPIU"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"></path></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 RTE (http://www.rte-france.com). Built with Docusaurus.</div></div></div></footer></div>
 </body>
