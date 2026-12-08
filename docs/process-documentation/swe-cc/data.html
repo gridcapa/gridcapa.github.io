@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.7.0">
 <title data-rh="true">Process data | GridCapa</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://gridcapa.github.io/img/logo.svg"><meta data-rh="true" name="twitter:image" content="https://gridcapa.github.io/img/logo.svg"><meta data-rh="true" property="og:url" content="https://gridcapa.github.io/docs/process-documentation/swe-cc/data"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Process data | GridCapa"><meta data-rh="true" name="description" content="Inputs"><meta data-rh="true" property="og:description" content="Inputs"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://gridcapa.github.io/docs/process-documentation/swe-cc/data"><link data-rh="true" rel="alternate" href="https://gridcapa.github.io/docs/process-documentation/swe-cc/data" hreflang="en"><link data-rh="true" rel="alternate" href="https://gridcapa.github.io/docs/process-documentation/swe-cc/data" hreflang="x-default"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css" integrity="sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM" crossorigin="anonymous"><link rel="stylesheet" href="/assets/css/styles.3b5f9f7a.css">
-<script src="/assets/js/runtime~main.0652a95c.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.dabdb401.js" defer="defer"></script>
 <script src="/assets/js/main.ccd30b54.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -51,7 +51,6 @@ or further explanations on <a href="https://powsybl.readthedocs.io/projects/pows
 </ul>
 <p>The CRAC is in CIM format, described in the <a href="https://powsybl.readthedocs.io/projects/openrao/en/latest/input-data/crac/cim.html" target="_blank" rel="noopener noreferrer">related OpenRAO documentation</a>.</p>
 <p>The implementation of the format for the process is defined in the <a href="/docs/process-documentation/special-features/crac-user-guide">CIM CRAC user guide</a>.</p>
-<p>The implementation of the format for the process is defined in the <a href="/docs/process-documentation/special-features/cne-user-guide">CIM CNE user guide</a>.</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="glsk">GLSK<a href="#glsk" class="hash-link" aria-label="Direct link to GLSK" title="Direct link to GLSK">​</a></h3>
 <p>The merged GLSK file must be named as follows: 10VCORSWEPR-ENDE_18V0000000005KUU_SWE-GLSK-B22-A48-F008_<strong>YYYYMMDD</strong>-<strong>bbb</strong>.xml</p>
 <p>Where:</p>
@@ -113,6 +112,7 @@ On demand, the CGM at the first unsecure exchange value can also be exported.</p
 <p>For each border and each direction, the CNE file of the first unsecure computation is exported in CIM format, see <a href="https://powsybl.readthedocs.io/projects/openrao/en/latest/output-data/swe-cne.html" target="_blank" rel="noopener noreferrer">related OpenRAO documentation</a>.
 This file contains the detail of the RAO computation, including the flows and thresholds on the CNECs and the applied RAs. It also contains the results of the angle monitoring (for the Spain-Portugal border).
 Optionally, the last secure CNE can also be exported.</p>
+<p>The implementation of the format for the process is defined in the <a href="/docs/process-documentation/special-features/cne-user-guide">CIM CNE user guide</a>.</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="voltage-check-results">Voltage check results<a href="#voltage-check-results" class="hash-link" aria-label="Direct link to Voltage check results" title="Direct link to Voltage check results">​</a></h3>
 <p>For the border between France and Spain, the results of the voltage check are exported in JSON format. They contain the status of the computation (SECURE, UNSECURE, FAILURE) and the list of the unsecure constraint elements.</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="ttc-file">TTC file<a href="#ttc-file" class="hash-link" aria-label="Direct link to TTC file" title="Direct link to TTC file">​</a></h3>
