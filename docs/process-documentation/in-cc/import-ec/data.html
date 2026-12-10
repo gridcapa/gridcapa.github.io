@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.7.0">
 <title data-rh="true">Process data | GridCapa</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://gridcapa.github.io/img/logo.svg"><meta data-rh="true" name="twitter:image" content="https://gridcapa.github.io/img/logo.svg"><meta data-rh="true" property="og:url" content="https://gridcapa.github.io/docs/process-documentation/in-cc/import-ec/data"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Process data | GridCapa"><meta data-rh="true" name="description" content="Inputs"><meta data-rh="true" property="og:description" content="Inputs"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://gridcapa.github.io/docs/process-documentation/in-cc/import-ec/data"><link data-rh="true" rel="alternate" href="https://gridcapa.github.io/docs/process-documentation/in-cc/import-ec/data" hreflang="en"><link data-rh="true" rel="alternate" href="https://gridcapa.github.io/docs/process-documentation/in-cc/import-ec/data" hreflang="x-default"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css" integrity="sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM" crossorigin="anonymous"><link rel="stylesheet" href="/assets/css/styles.3b5f9f7a.css">
-<script src="/assets/js/runtime~main.dabdb401.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.cb7026d6.js" defer="defer"></script>
 <script src="/assets/js/main.ccd30b54.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -242,12 +242,15 @@ Others, if not defined, are set to the default values listed in the documentatio
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="craccreationparameters">CracCreationParameters<a href="#craccreationparameters" class="hash-link" aria-label="Direct link to CracCreationParameters" title="Direct link to CracCreationParameters">​</a></h3>
 <p>The CracCreationParameters.json file contains the RA usage limits in curative for each TSO in the area.
 For more information, see the <a href="https://powsybl.readthedocs.io/projects/openrao/en/stable/input-data/crac/creation-parameters.html#" target="_blank" rel="noopener noreferrer">OpenRAO documentation</a>.</p>
+<p>The content is <a href="https://github.com/farao-community/gridcapa-cse/blob/master/cse-cc-import-runner-app/src/main/resources/crac/cseCracCreationParameters.json" target="_blank" rel="noopener noreferrer">here</a>.</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="configmap">Configmap<a href="#configmap" class="hash-link" aria-label="Direct link to Configmap" title="Direct link to Configmap">​</a></h3>
 <p>The configmap contains some data for particular network elements:</p>
 <ul>
 <li>the references to the Mendrisio-Cagno merchant line in the input files,</li>
 <li>the references to the PiSa HVDC line and associated remedial action in the input files.</li>
 </ul>
+<p>The content is <a href="https://github.com/farao-community/gridcapa-deployment/blob/master/k8s/bases/cse-import-ec-d2cc/cse-import-ec-d2cc-runner-configmap.yaml" target="_blank" rel="noopener noreferrer">here for D2CC</a> and
+<a href="https://github.com/farao-community/gridcapa-deployment/blob/master/k8s/bases/cse-import-ec-idcc/cse-import-ec-idcc-runner-configmap.yaml" target="_blank" rel="noopener noreferrer">here for IDCC</a>.</p>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="outputs">Outputs<a href="#outputs" class="hash-link" aria-label="Direct link to Outputs" title="Direct link to Outputs">​</a></h2>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="initial-cgm">Initial CGM<a href="#initial-cgm" class="hash-link" aria-label="Direct link to Initial CGM" title="Direct link to Initial CGM">​</a></h3>
 <p>The Initial CGM is the network file after the initial shift to reference NTC values. It represents the starting point for the dichotomy process.</p>

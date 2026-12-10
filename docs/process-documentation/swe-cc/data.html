@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.7.0">
 <title data-rh="true">Process data | GridCapa</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://gridcapa.github.io/img/logo.svg"><meta data-rh="true" name="twitter:image" content="https://gridcapa.github.io/img/logo.svg"><meta data-rh="true" property="og:url" content="https://gridcapa.github.io/docs/process-documentation/swe-cc/data"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Process data | GridCapa"><meta data-rh="true" name="description" content="Inputs"><meta data-rh="true" property="og:description" content="Inputs"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://gridcapa.github.io/docs/process-documentation/swe-cc/data"><link data-rh="true" rel="alternate" href="https://gridcapa.github.io/docs/process-documentation/swe-cc/data" hreflang="en"><link data-rh="true" rel="alternate" href="https://gridcapa.github.io/docs/process-documentation/swe-cc/data" hreflang="x-default"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css" integrity="sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM" crossorigin="anonymous"><link rel="stylesheet" href="/assets/css/styles.3b5f9f7a.css">
-<script src="/assets/js/runtime~main.dabdb401.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.cb7026d6.js" defer="defer"></script>
 <script src="/assets/js/main.ccd30b54.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -101,8 +101,12 @@ This file contains the following information:</p>
 <li>ID of the elements of the equivalent model (groups, loads and AC lines),</li>
 <li>some parameters.</li>
 </ul>
+<p>The content is <a href="https://github.com/farao-community/gridcapa-swe/blob/master/gridcapa-swe-runner-app/src/main/resources/hvdc/SwePreprocessorParameters.json" target="_blank" rel="noopener noreferrer">here</a>.</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="configmap">Configmap<a href="#configmap" class="hash-link" aria-label="Direct link to Configmap" title="Direct link to Configmap">​</a></h3>
 <p>The configmap contains the IDs of the PSTs that should be removed from the regulation.</p>
+<p>The content is <a href="https://github.com/farao-community/gridcapa-deployment/blob/master/k8s/bases/swe-d2cc/swe-d2cc-runner-configmap.yaml" target="_blank" rel="noopener noreferrer">here for D2CC</a>,
+<a href="https://github.com/farao-community/gridcapa-deployment/blob/master/k8s/bases/swe-idcc/swe-idcc-runner-configmap.yaml" target="_blank" rel="noopener noreferrer">here for IDCC run 1</a> and
+<a href="https://github.com/farao-community/gridcapa-deployment/blob/master/k8s/bases/swe-idcc-idcf/swe-idcc-idcf-runner-configmap.yaml" target="_blank" rel="noopener noreferrer">here for IDCC run 2</a>.</p>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="outputs">Outputs<a href="#outputs" class="hash-link" aria-label="Direct link to Outputs" title="Direct link to Outputs">​</a></h2>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="cgms">CGMs<a href="#cgms" class="hash-link" aria-label="Direct link to CGMs" title="Direct link to CGMs">​</a></h3>
 <p>For each border and each direction, the CGM of the last secure exchange level is exported in CGMES format.
